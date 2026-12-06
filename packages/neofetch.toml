@@ -1,0 +1,4 @@
+name = "neofetch"
+description = "MachOS logo and system information summary"
+license = "GPL-3.0-only"
+source = "https://github.com/Wmakes/machos-optional-packages"

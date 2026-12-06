@@ -1,0 +1,4 @@
+name = "calc"
+description = "Interactive integer calculator for MachOS"
+license = "GPL-3.0-only"
+source = "https://github.com/Wmakes/machos-optional-packages"
