@@ -25,7 +25,7 @@ class RepositoryTests(unittest.TestCase):
         cls.keys = tempfile.TemporaryDirectory()
         cls.key = Path(cls.keys.name) / "test.key"
         cls.pub = Path(cls.keys.name) / "test.pub"
-        subprocess.run(["minisign", "-G", "-W", "-s", cls.key, "-p", cls.pub], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["minisign", "-G", "-E", "-W", "-s", cls.key, "-p", cls.pub], check=True, stdout=subprocess.DEVNULL)
 
     @classmethod
     def tearDownClass(cls):
