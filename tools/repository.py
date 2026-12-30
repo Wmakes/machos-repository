@@ -178,7 +178,9 @@ def package(path, cfg):
     require(len({d["name"] for d in dependencies}) == len(dependencies), "duplicate dependency")
     filename = f'{meta["name"]}-{meta["version"]}-{cfg["arch"]}.mpa'
     require(path.name == filename, "expected archive filename: " + filename)
-    definition = load(cfg["definitions"] / (meta["name"] + ".toml"))
+    # Keep signed indices verifiable when a later version changes the description.
+    specific = cfg["definitions"] / meta["name"] / (meta["version"] + ".toml")
+    definition = load(specific if specific.exists() else cfg["definitions"] / (meta["name"] + ".toml"))
     require(set(definition) == {"name", "description", "license", "source"} and definition["name"] == meta["name"], "invalid package description")
     require(0 < len(definition["description"]) <= 240 and definition["source"].startswith("https://"), "invalid package description/source")
     for value in definition.values():

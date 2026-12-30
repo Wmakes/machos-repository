@@ -272,6 +272,17 @@ class RepositoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 r.check(self.stage, self.cfg, self.previous, now)
 
+    def test_versioned_definition_preserves_signed_index(self):
+        self.signed()
+        newer = self.make("app", version="1.0.1")
+        default = self.definitions / "app.toml"
+        specific = self.definitions / "app" / "1.0.0.toml"
+        specific.parent.mkdir()
+        specific.write_bytes(default.read_bytes())
+        default.write_text(default.read_text().replace("Test package", "New description"))
+        r.check(self.stage, self.cfg, self.previous, NOW)
+        self.assertEqual(r.package(newer, self.cfg)["description"], "New description")
+
     def test_signed_index_cannot_change_archive_hash_url_or_dependencies(self):
         for before, after in [('installed_size = 3', 'installed_size = 4'), ('https://github.com/', 'http://evil.example/'), ('base >=1.0.0', 'base >=2.0.0')]:
             with self.subTest(before=before):
