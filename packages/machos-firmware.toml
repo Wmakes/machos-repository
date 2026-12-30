@@ -1,0 +1,4 @@
+name = "machos-firmware"
+description = "Removable firmware for Realtek RTL8125B Ethernet controllers"
+license = "Realtek firmware redistribution terms; GPL-3.0-only documentation"
+source = "https://github.com/Wmakes/MachOS"

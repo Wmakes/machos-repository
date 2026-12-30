@@ -1,4 +1,4 @@
 name = "machos-boot"
-description = "MachOS UEFI boot loader"
+description = "MachBoot UEFI loader and Legacy BIOS boot payload"
 license = "GPL-3.0-only; third-party components retain their licenses"
 source = "https://github.com/Wmakes/MachOS"
