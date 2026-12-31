@@ -25,7 +25,10 @@ class RepositoryTests(unittest.TestCase):
         cls.keys = tempfile.TemporaryDirectory()
         cls.key = Path(cls.keys.name) / "test.key"
         cls.pub = Path(cls.keys.name) / "test.pub"
-        subprocess.run(["minisign", "-G", "-E", "-W", "-s", cls.key, "-p", cls.pub], check=True, stdout=subprocess.DEVNULL)
+        # Minisign 0.x defaults to Ed25519. Newer versions offer -E to select it.
+        help_text = subprocess.run(["minisign", "-h"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
+        algorithm = ["-E"] if "-E" in help_text.split() else []
+        subprocess.run(["minisign", "-G", *algorithm, "-W", "-s", cls.key, "-p", cls.pub], check=True, stdout=subprocess.DEVNULL)
 
     @classmethod
     def tearDownClass(cls):
