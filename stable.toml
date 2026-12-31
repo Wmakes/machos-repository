@@ -1,10 +1,10 @@
 format = 1
 channel = "stable"
-published = "2026-12-10T21:19:03Z"
-expires = "2027-01-09T21:19:03Z"
-revision = 7
-previous_sha256 = "ae5a43229a933b979f48cc0278ee7ec7ab5d184a0f88c71205439c3d6f6414e5"
-latest_os = "0.9.6"
+published = "2026-12-21T18:26:28Z"
+expires = "2027-01-20T18:26:28Z"
+revision = 8
+previous_sha256 = "155247e643a1ff316426193ade1d69cef00115b2c7e2e48e82a8acd0c784ef2a"
+latest_os = "0.9.7"
 
 [[releases]]
 os_version = "0.9.3"
@@ -37,3 +37,11 @@ size = 8819
 sha256 = "27c7759875d2c03d8db21e635a9d8c54e27d10de29b80e6eabd1badec507884a"
 url = "https://github.com/Wmakes/machos-repository/releases/download/v0.9.6/index-r1.toml"
 signature_url = "https://github.com/Wmakes/machos-repository/releases/download/v0.9.6/index-r1.toml.sig"
+
+[[releases]]
+os_version = "0.9.7"
+revision = 1
+size = 9476
+sha256 = "868fd68431b4d581e97f33bf44fd3bbd680399b08da3fbe1809430235803cc88"
+url = "https://github.com/Wmakes/machos-repository/releases/download/v0.9.7/index-r1.toml"
+signature_url = "https://github.com/Wmakes/machos-repository/releases/download/v0.9.7/index-r1.toml.sig"
